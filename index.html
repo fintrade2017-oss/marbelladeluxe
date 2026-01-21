@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feasibility Study & Dossier - Villa Padierna | Takyma Investment Pioneer</title>
+    <style>
+        /* =========================================
+           CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-color: #0F172A; /* Deep Navy Blue */
+            --secondary-color: #C5A059; /* Gold/Champagne */
+            --secondary-hover: #b08d4b;
+            --alert-color: #b91c1c; /* Red for warnings */
+            --bg-alert: #fef2f2; /* Light red bg */
+            --success-color: #15803d; /* Green for opportunities */
+            --bg-success: #f0fdf4;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f8fafc;
+            --bg-white: #ffffff;
+            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* =========================================
+           LANGUAGE SWITCHING LOGIC
+           ========================================= */
+        body[data-lang="es"] .lang-en { display: none !important; }
+        body[data-lang="en"] .lang-es { display: none !important; }
+
+        /* =========================================
+           LAYOUT & TYPOGRAPHY
+           ========================================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        /* =========================================
+           HEADER & HERO
+           ========================================= */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .lang-btn {
+            background-color: transparent;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .lang-btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .hero {
+            position: relative;
+            height: 60vh;
+            min-height: 500px;
+            background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.5)), url('images/padierna1.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e2e8f0;
+        }
+
+        /* =========================================
+           STATS CARDS
+           ========================================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            porcentaje de cambio (0,0%)
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+            font-family: var(--font-heading);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           MARKET COMPARISON (NEW)
+           ========================================= */
+        .comp-section {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 60px;
+            border-left: 6px solid var(--primary-color);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .comp-table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .comp-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .comp-table td:first-child {
+            text-align: left;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .comp-ppk {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .comp-alert-row {
+            background-color: var(--bg-alert);
+            color: var(--alert-color);
+        }
+        
+        .comp-alert-row .comp-ppk {
+            color: var(--alert-color);
+        }
+
+        .comp-success-row {
+            background-color: var(--bg-success);
+            color: var(--success-color);
+        }
+
+        .comp-success-row .comp-ppk {
+            color: var(--success-color);
+        }
+
+        .comp-analysis {
+            font-size: 0.9rem;
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--secondary-color);
+        }
+        .comp-analysis strong {
+            color: var(--alert-color);
+        }
+
+        /* =========================================
+           VALUATION SCENARIOS
+           ========================================= */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .scenario-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+            border: 2px solid #e2e8f0;
+        }
+
+        .scenario-card.high {
+            border-top: 4px solid var(--alert-color);
+        }
+
+        .scenario-card.mid {
+            border-top: 4px solid #f59e0b;
+        }
+
+        .scenario-card.target {
+            border-top: 4px solid var(--success-color);
+            background-color: var(--bg-success);
+            transform: scale(1.05); /* Highlight */
+            z-index: 2;
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .scenario-card.target:hover {
+             transform: scale(1.05) translateY(-5px);
+        }
+
+        .scenario-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .high .scenario-label { background-color: var(--alert-color); }
+        .mid .scenario-label { background-color: #f59e0b; }
+        .target .scenario-label { background-color: var(--success-color); }
+
+        .scenario-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 15px 0;
+            font-family: var(--font-heading);
+        }
+
+        .scenario-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .scenario-note {
+            font-size: 0.8rem;
+            margin-top: 15px;
+            font-style: italic;
+            color: #64748b;
+        }
+
+        /* =========================================
+           CONTENT SECTIONS
+           ========================================= */
+        section {
+            padding: 60px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+            object-fit: cover;
+        }
+
+        /* =========================================
+           OWNERSHIP & MANAGEMENT STRUCTURE
+           ========================================= */
+        .ownership-grid {
+            display: grid;
+            grid-template-columns:1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .ownership-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ownership-card.owner {
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .ownership-card.manager {
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .ownership-card h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ownership-card h4 {
+            color: var(--primary-color);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .tag-owner { background-color: var(--primary-color); }
+        .tag-manager { background-color: var(--secondary-color); }
+
+        .info-note {
+            background-color: #f1f5f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        /* =========================================
+           RISK ANALYSIS SECTION
+           ========================================= */
+        .risk-section {
+            background-color: white;
+            border:1px solid #e2e8f0;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 40px;
+            box-shadow: var(--shadow-card);
+            border-left: 6px solid var(--alert-color);
+        }
+
+        .risk-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .risk-icon {
+            font-size: 2rem;
+            color: var(--alert-color);
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .risk-block h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .risk-block p {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
+        .risk-highlight {
+            background-color: var(--bg-alert);
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid var(--alert-color);
+            margin-top: 15px;
+        }
+        
+        .risk-highlight strong {
+            color: var(--alert-color);
+        }
+
+        /* =========================================
+           LOCATION SECTION
+           ========================================= */
+        .location-grid {
+            display: grid;
+            grid-template-columns:1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        .location-info ul {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .location-info li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            color: #334155;
+        }
+
+        .location-info li::before {
+            content: '✈';
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            font-size: 14px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* =========================================
+           FINANCIAL TABLE
+           ========================================= */
+        .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: var(--shadow-card);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 30px;
+        }
+
+        .financial-table th, .financial-table td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .financial-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        .financial-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .financial-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .highlight-text {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* =========================================
+           GALLERY SECTION
+           ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* =========================================
+           DOSSIER / APPENDIX STYLES
+           ========================================= */
+        .dossier-section {
+            background-color: #f1f5f9;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        details {
+            background: white;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        summary {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary:hover {
+            background-color: #f8fafc;
+        }
+
+        summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        .details-content {
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            color: #334155;
+        }
+
+        .details-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .details-content li {
+            margin-bottom: 8px;
+        }
+
+        .dossier-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        .dossier-table th, .dossier-table td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: left;
+        }
+        .dossier-table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .copyright {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .about-grid, .location-grid, .ownership-grid, .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                margin-top: 20px;
+            }
+            .logo-img {
+                height: 40px;
+            }
+            .map-container {
+                height: 300px;
+            }
+            .scenario-card.target {
+                transform: none;
+            }
+            .comp-table th, .comp-table td {
+                padding: 8px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body data-lang="es">
+
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="logo.png" alt="Takyma Logo" class="logo-img">
+            </div>
+            <button class="lang-btn" onclick="toggleLanguage()">
+                <span class="lang-es">English</span>
+                <span class="lang-en">Español</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>
+                <span class="lang-es">Estudio de Viabilidad: Villa Padierna</span>
+                <span class="lang-en">Feasibility Study: Villa Padierna</span>
+            </h1>
+            <p>
+                <span class="lang-es">Análisis de inversión para la adquisición del activo hotelero de lujo en Marbella.</span>
+                <span class="lang-en">Investment analysis for the acquisition of the luxury hotel asset in Marbella.</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- Key Metrics Cards -->
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span class="lang-es">Objetivo de Oferta</span>
+                    <span class="lang-en">Target Offer</span>
+                </div>
+                <div class="stat-value">€100-120 MM</div>
+                <div class="stat-desc">
+                    <span class="lang-es">Escenario de Oportunidad</span>
+                    <span class="lang-en">Opportunity Scenario</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span class="lang-es">Precio de Mercado</span>
+                    <span class="lang-en">Market Price</span>
+                </div>
+                <div class="stat-value">€150 MM</div>
+                <div class="stat-desc">
+                    <span class="lang-es">Valoración JLL (2025)</span>
+                    <span class="lang-en">JLL Valuation (2025)</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span class="lang-es">Plazo Crítico</span>
+                    <span class="lang-en">Critical Deadline</span>
+                </div>
+                <div class="stat-value">Prim. 2026</div>
+                <div class="stat-desc">
+                    <span class="lang-es">Vencimiento Deuda Ben Oldman</span>
+                    <span class="lang-en">Ben Oldman Debt Due</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">
+                    <span class="lang-es">Gestión</span>
+                    <span class="lang-en">Management</span>
+                </div>
+                <div class="stat-value">Anantara</div>
+                <div class="stat-desc">
+                    <span class="lang-es">Grupo Hotelero</span>
+                    <span class="lang-en">Hotel Group</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Asset (About) -->
+    <section class="container">
+        <h2 class="section-title">
+            <span class="lang-es">El Activo</span>
+            <span class="lang-en">The Asset</span>
+        </h2>
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="images/padierna2.png" alt="Villa Padierna Interior">
+            </div>
+            <div class="about-text">
+                <h3>
+                    <span class="lang-es">Villa Padierna Palace</span>
+                    <span class="lang-en">Villa Padierna Palace</span>
+                </h3>
+                <br>
+                <p class="lang-es">
+                    Ubicado en el exclusivo enclave de Marbella, este hotel de 5 estrellas GL representa una de las joyas de la Costa del Sol. Conocido por su arquitectura toscana impecable, campos de golf de diseño y servicios de bienestar de clase mundial, el activo atrae a una clientela de alto poder adquisitivo tanto nacional como internacional.
+                </p>
+                <p class="lang-en">
+                    Located in the exclusive enclave of Marbella, this 5-star GL hotel represents one of the jewels of the Costa del Sol. Known for its impeccable Tuscan architecture, designed golf courses, and world-class wellness services, the asset attracts a high-net-worth clientele from both national and international markets.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- OWNERSHIP & MANAGEMENT STRUCTURE -->
+    <section class="container">
+        <h2 class="section-title">
+            <span class="lang-es">Estructura de Propiedad y Gestión</span>
+            <span class="lang-en">Ownership & Management Structure</span>
+        </h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #64748b;">
+            <span class="lang-es">Distinguir entre la propiedad del inmueble y la marca operativa es fundamental para entender el modelo de inversión.</span>
+            <span class="lang-en">Distinguishing between property ownership and the operating brand is key to understanding the investment model.</span>
+        </p>
+
+        <div class="ownership-grid">
+            <!-- Owner Card -->
+            <div class="ownership-card owner">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>
+                        <span class="lang-es">El Propietario (Activo)</span>
+                        <span class="lang-en">The Owner (Asset)</span>
+                    </h3>
+                    <span class="tag tag-owner">Real Estate</span>
+                </div>
+                <p class="lang-es">
+                    La propiedad recae en el empresario <strong>Ricardo Arranz de Miguel</strong> y su grupo familiar <strong>Villa Padierna Hotels & Resorts</strong>.
+                </p>
+                <p class="lang-en">
+                    Ownership lies with businessman <strong>Ricardo Arranz de Miguel</strong> and his family group <strong>Villa Padierna Hotels & Resorts</strong>.
+                </p>
+                
+                <h4>
+                    <span class="lang-es">Contexto de Venta:</span>
+                    <span class="lang-en">Sale Context:</span>
+                </h4>
+                <p class="lang-es">
+                    Arranz ha encargado a JLL la búsqueda de comprador. Valoraciones de mercado recientes sitúan el activo entre 150-200M EUR.
+                </p>
+                <p class="lang-en">
+                    Arranz has commissioned JLL to find a buyer. Recent market valuations place the asset between 150-200M EUR.
+                </p>
+
+                <div class="info-note">
+                    <strong>
+                        <span class="lang-es">Deuda Financiera (Ben Oldman):</span>
+                        <span class="lang-en">Financial Debt (Ben Oldman):</span>
+                    </strong>
+                    <br>
+                    <span class="lang-es">Préstamo de último recurso que vence en primavera 2026. Esta urgencia crea una ventana de oportunidad para compradores con liquidez inmediata.</span>
+                    <span class="lang-en">Distressed loan expiring in Spring 2026. This urgency creates an opportunity window for buyers with immediate liquidity.</span>
+                </div>
+            </div>
+
+            <!-- Manager Card -->
+            <div class="ownership-card manager">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>
+                        <span class="lang-es">El Gestor (Marca)</span>
+                        <span class="lang-en">The Manager (Brand)</span>
+                    </h3>
+                    <span class="tag tag-manager">Operator</span>
+                </div>
+                <p class="lang-es">
+                    Aunque el dueño sea Ricardo Arranz, el hotel es operado bajo un contrato de gestión por <strong>Minor Hotels (NH Hotel Group)</strong> bajo su marca de lujo <strong>Anantara</strong>.
+                </p>
+                <p class="lang-en">
+                    While the owner is Ricardo Arranz, the hotel is operated under a management contract by <strong>Minor Hotels (NH Hotel Group)</strong> under its luxury brand <strong>Anantara</strong>.
+                </p>
+
+                <h4>
+                    <span class="lang-es">Valor de la Marca:</span>
+                    <span class="lang-en">Brand Value:</span>
+                </h4>
+                <ul style="margin-left:20px; margin-top:10px;">
+                    <li class="lang-es">Contrato desde 2019.</li>
+                    <li class="lang-en">Contract since 2019.</li>
+                    
+                    <li class="lang-es">Anantara aporta el sistema de reservas global y los estándares operativos.</li>
+                    <li class="lang-en">Anantara provides the global booking system and operational standards.</li>
+                    
+                    <li class="lang-es">Para vuestro proyecto, este modelo permite mantener la propiedad accionarial mientras se externaliza la explotación.</li>
+                    <li class="lang-en">For your project, this model allows maintaining share ownership while outsourcing operation.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="container" style="background-color: white; border-radius: 12px; padding: 40px; margin-bottom: 60px;">
+        <h2 class="section-title">
+            <span class="lang-es">Ubicación Estratégica</span>
+            <span class="lang-en">Strategic Location</span>
+        </h2>
+        <div class="location-grid">
+            <div class="location-info">
+                <h3 style="margin-bottom: 15px;">Marbella, Spain</h3>
+                <p class="lang-es">
+                    El Villa Padierna se encuentra en el corazón de la "Milla de Oro" y cerca de Nueva Andalucía. Esta ubicación es fundamental para el éxito del proyecto debido a:
+                </p>
+                <p class="lang-en">
+                    Villa Padierna is located in the heart of the "Golden Mile" and near Nueva Andalucía. This location is key to the project's success due to:
+                </p>
+                <ul>
+                    <li class="lang-es">Accesibilidad: 45 min desde el Aeropuerto de Málaga (AGP).</li>
+                    <li class="lang-en">Accessibility: 45 min from Málaga Airport (AGP).</li>
+                    
+                    <li class="lang-es">Entorno: Campos de golf, Puerto Banús y playas de bandera azul.</li>
+                    <li class="lang-en">Surroundings: Golf courses, Puerto Banús, and blue flag beaches.</li>
+                    
+                    <li class="lang-es">Privacidad: Enclave residencial de alto standing y seguridad.</li>
+                    <li class="lang-en">Privacy: High-end residential enclave with security.</li>
+                </ul>
+            </div>
+            
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3168.372278877475!2d-4.848846284746089!3d36.51480797998726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd4e0205d8359811%3A0xc8d8a1c5c529319d!2sHotel%20Villa%20Padierna%20Palace!5e0!3m2!1ses!2ses!4v1647828374622!5m2!1ses!2ses" 
+                    allowfullscreen="" 
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Gallery Section -->
+    <section class="container">
+        <h2 class="section-title">
+            <span class="lang-es">Galería del Recinto</span>
+            <span class="lang-en">Property Gallery</span>
+        </h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto; color: #64748b;">
+            <span class="lang-es">Imágenes representativas de las instalaciones y el entorno del hotel.</span>
+            <span class="lang-en">Representative images of the hotel facilities and surroundings.</span>
+        </p>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/padierna1.png" alt="Villa Padierna Exterior">
+            </div>
+            <div class="gallery-item">
+                <img src="images/padierna2.png" alt="Villa Padierna Amenities">
+            </div>
+            <div class="gallery-item">
+                <img src="images/padierna3.png" alt="Villa Padierna Details">
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Analysis -->
+    <section class="container">
+        <h2 class="section-title">
+            <span class="lang-es">Análisis Financiero y Valoración</span>
+            <span class="lang-en">Financial Analysis & Valuation</span>
+        </h2>
+
+        <!-- MARKET COMPARISON TABLE (NEW) -->
+        <div class="comp-section">
+            <h3 style="margin-bottom: 20px; color: var(--primary-color);">
+                <span class="lang-es">Comparativa de Mercado (Precio por Habitación)</span>
+                <span class="lang-en">Market Comparison (Price Per Key)</span>
+            </h3>
+            <p class="lang-es" style="margin-bottom: 20px; color: #64748b;">
+                La comparación del precio de 206MM solicitado frente a transacciones reales de "Ultra-Lujo" (Trophy Assets) revela un claro sobreprecio injustificado.
+            </p>
+            <p class="lang-en" style="margin-bottom: 20px; color: #64748b;">
+                Comparing the requested 206MM price against real "Ultra-Luxury" (Trophy Assets) transactions reveals a clear, unjustified overpricing.
+            </p>
+
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>
+                            <span class="lang-es">Hotel / Ubicación</span>
+                            <span class="lang-en">Hotel / Location</span>
+                        </th>
+                        <th>
+                            <span class="lang-es">Precio Venta</span>
+                            <span class="lang-en">Sale Price</span>
+                        </th>
+                        <th>
+                            <span class="lang-es">Habitaciones</span>
+                            <span class="lang-en">Keys</span>
+                        </th>
+                        <th>
+                            <span class="lang-es">Precio por Llave</span>
+                            <span class="lang-en">Price Per Key</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Rosewood Villa Magna (Madrid - Prime)</td>
+                        <td>€210 MM</td>
+                        <td>154</td>
+                        <td class="comp-ppk">€1,36M</td>
+                    </tr>
+                    <tr>
+                        <td>Four Seasons Formentor (Mallorca - +Land)</td>
+                        <td>€165 MM</td>
+                        <td>110</td>
+                        <td class="comp-ppk">€1,50M</td>
+                    </tr>
+                    <tr>
+                        <td>Hotel Edition (Madrid - New Build)</td>
+                        <td>€220 MM</td>
+                        <td>200</td>
+                        <td class="comp-ppk">€1,10M</td>
+                    </tr>
+                    
+                    <!-- ALERT ROW -->
+                    <tr class="comp-alert-row">
+                        <td>
+                            <strong>Villa Padierna (Oferta Actual)</strong>
+                            <br>
+                            <span style="font-size: 0.8em; font-weight: normal;">Marbella (2ª Línea)</span>
+                        </td>
+                        <td><strong>€206 MM</strong></td>
+                        <td>132</td>
+                        <td class="comp-ppk"><strong>€1,56M</strong></td>
+                    </tr>
+
+                    <!-- TARGET ROW -->
+                    <tr class="comp-success-row">
+                        <td>
+                            <strong>Villa Padierna (Objetivo)</strong>
+                            <br>
+                            <span style="font-size: 0.8em; font-weight: normal;">Oportunidad 50% Descuento</span>
+                        </td>
+                        <td><strong>€120 MM</strong></td>
+                        <td>132</td>
+                        <td class="comp-ppk"><strong>€0,91M</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="comp-analysis">
+                <p class="lang-es">
+                    <strong>Análisis:</strong> Se nos está pidiendo el precio más caro de la historia hotelera española por habitación (1,56M€/llave), superando al Villa Magna en Madrid (Prime) y al Four Seasons Formentor (con terreno).
+                </p>
+                <p class="lang-en">
+                    <strong>Analysis:</strong> We are being asked for the most expensive price in Spanish hotel history per key (€1.56M/key), surpassing the Villa Magna in Madrid (Prime) and Four Seasons Formentor (with land).
+                </p>
+                <p class="lang-es" style="margin-top:10px;">
+                    <strong>Conclusión:</strong> Un precio objetivo de 100-120MM (0,90-1,00M/llave) es agresivo pero técnicamente defendible dado el escenario de urgencia del vendedor.
+                </p>
+                <p class="lang-en" style="margin-top:10px;">
+                    <strong>Conclusion:</strong> A target price of 100-120MM (€0.90-1.00M/key) is aggressive but technically defensible given the seller's urgency scenario.
+                </p>
+            </div>
+        </div>
+        
+        <!-- SCENARIO CARDS -->
+        <div class="scenario-grid">
+            <!-- High Price -->
+            <div class="scenario-card high">
+                <div class="scenario-label">
+                    <span class="lang-es">Precio de Salida (Inflado)</span>
+                    <span class="lang-en">Exit Price (Inflated)</span>
+                </div>
+                <div class="scenario-price">€206 MM</div>
+                <p class="scenario-desc">
+                    <span class="lang-es">Precio solicitado por el vendedor. Representa un 37% de sobreprecio sobre el valor real del activo.</span>
+                    <span class="lang-en">Price requested by seller. Represents a 37% premium over the actual asset value.</span>
+                </p>
+                <p class="scenario-note">
+                    <span class="lang-es">*Nadie ha aceptado esta oferta en el mercado.</span>
+                    <span class="lang-en">*No buyer has accepted this offer in the market.</span>
+                </p>
+            </div>
+
+            <!-- Market Price -->
+            <div class="scenario-card mid">
+                <div class="scenario-label">
+                    <span class="lang-es">Valor de Mercado (JLL)</span>
+                    <span class="lang-en">Market Value (JLL)</span>
+                </div>
+                <div class="scenario-price">€150 MM</div>
+                <p class="scenario-desc">
+                    <span class="lang-es">Valoración profesional razonada por la consultora inmobiliaria JLL en 2025. Precio máximo sostenible.</span>
+                    <span class="lang-en">Reasoned professional valuation by JLL in 2025. Maximum sustainable price.</span>
+                </p>
+            </div>
+
+            <!-- Target Price -->
+            <div class="scenario-card target">
+                <div class="scenario-label">
+                    <span class="lang-es">Objetivo Takyma (50%)</span>
+                    <span class="lang-en">Takyma Target (50%)</span>
+                </div>
+                <div class="scenario-price">€100 - 120 MM</div>
+                <p class="scenario-desc">
+                    <span class="lang-es"><strong>Oportunidad de compra:</strong> Basado en el vencimiento de la deuda con Ben Oldman en primavera 2026. Si no venden, pierden el hotel.</span>
+                    <span class="lang-en"><strong>Buying Opportunity:</strong> Based on the Ben Oldman debt expiry in Spring 2026. If they don't sell, they lose the hotel.</span>
+                </p>
+                <p class="scenario-note">
+                    <span class="lang-es">*Liquidez inmediata es clave para este precio.</span>
+                    <span class="lang-en">*Immediate liquidity is key for this price.</span>
+                </p>
+            </div>
+        </div>
+
+        <table class="financial-table" style="margin-top: 50px;">
+            <thead>
+                <tr>
+                    <th>
+                        <span class="lang-es">Concepto</span>
+                        <span class="lang-en">Concept</span>
+                    </th>
+                    <th>
+                        <span class="lang-es">Detalle Ofertado (Actual)</span>
+                        <span class="lang-en">Offered Detail (Current)</span>
+                    </th>
+                    <th>
+                        <span class="lang-es">Comentario</span>
+                        <span class="lang-en">Comment</span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <span class="lang-es">Precio Oficial</span>
+                        <span class="lang-en">Official Price</span>
+                    </td>
+                    <td>€206,000,000</td>
+                    <td>
+                        <span class="lang-es">Valor de salida (demasiado alto).</span>
+                        <span class="lang-en">Exit value (too high).</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="lang-es">Rentabilidad Ofrecida</span>
+                        <span class="lang-en">Offered Return</span>
+                    </td>
+                    <td class="highlight-text">7.0%</td>
+                    <td>
+                        <span class="lang-es">Sobre base €200M. (Poco realista sin garantías).</span>
+                        <span class="lang-en">On €200M base. (Unrealistic without guarantees).</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <span class="lang-es">Rentabilidad Real (Objetivo)</span>
+                        <span class="lang-en">Real Return (Target)</span>
+                    </td>
+                    <td>~14-16% (est)</td>
+                    <td>
+                        <span class="lang-es">Si se adquiere a €120M (50% descuento), el ROI se dispara.</span>
+                        <span class="lang-en">If acquired at €120M (50% discount), ROI skyrockets.</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- RISK SECTION -->
+        <div class="risk-section">
+            <div class="risk-header">
+                <div class="risk-icon">⚠️</div>
+                <div>
+                    <h3 style="margin:0; color:var(--alert-color);">
+                        <span class="lang-es">Análisis de Riesgo y Garantías</span>
+                        <span class="lang-en">Risk & Guarantee Analysis</span>
+                    </h3>
+                    <span class="lang-es" style="font-size:0.9rem; color:#64748b;">Valoración técnica del Departamento de Inversión</span>
+                    <span class="lang-en" style="font-size:0.9rem; color:#64748b;">Technical Assessment by Investment Department</span>
+                </div>
+            </div>
+
+            <div class="risk-grid">
+                <!-- Analysis 1 -->
+                <div class="risk-block">
+                    <h4>
+                        <span class="lang-es">1. Viabilidad de la Garantía</span>
+                        <span class="lang-en">1. Guarantee Viability</span>
+                    </h4>
+                    <p class="lang-es">
+                        Un aval bancario de rentabilidad a 20 años por el total de la operación es <strong>prácticamente inexistente</strong> en la banca comercial.
+                    </p>
+                    <p class="lang-en">
+                        A 20-year bank guarantee for total profitability is <strong>practically non-existent</strong> in commercial banking.
+                    </p>
+                </div>
+
+                <!-- Analysis 2 -->
+                <div class="risk-block">
+                    <h4>
+                        <span class="lang-es">2. Estrategia de Negociación</span>
+                        <span class="lang-en">2. Negotiation Strategy</span>
+                    </h4>
+                    <p class="lang-es">
+                        No presentar POF por los 206M. Esperar a Febrero 2026 para lanzar la oferta de 100-120M. La "fecha límite" es nuestra ventaja.
+                    </p>
+                    <p class="lang-en">
+                        Do not present POF for 206M. Wait until Feb 2026 to launch the 100-120M offer. The "deadline date" is our advantage.
+                    </p>
+                </div>
+
+                <!-- Analysis 3 -->
+                <div class="risk-block">
+                    <h4>
+                        <span class="lang-es">3. Análisis de Precio</span>
+                        <span class="lang-en">3. Price Analysis</span>
+                    </h4>
+                    <p class="lang-es">
+                        Comprar a 120M (50% del precio de salida) convierte la operación en extremadamente atractiva, cubriendo la deuda y dejando una salida al propietario.
+                    </p>
+                    <p class="lang-en">
+                        Buying at 120M (50% of exit price) makes the deal extremely attractive, covering debt and leaving an exit for the owner.
+                    </p>
+                </div>
+            </div>
+
+            <div class="risk-highlight">
+                <strong>
+                    <span class="lang-es">Recomendación Estratégica:</span>
+                    <span class="lang-en">Strategic Recommendation:</span>
+                </strong>
+                <br>
+                <span class="lang-es">
+                    Posicionarse como el "salvador financiero" en Q1 2026. Ofrecer liquidez inmediata frente al riesgo de ejecución de Ben Oldman.
+                </span>
+                <span class="lang-en">
+                    Position ourselves as the "financial savior" in Q1 2026. Offer immediate liquidity against the risk of Ben Oldman foreclosure.
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="container">
+        <div style="background-color: var(--primary-color); color: white; padding: 40px; border-radius: 8px; text-align: center;">
+            <h2 style="color: var(--secondary-color); margin-bottom: 20px;">
+                <span class="lang-es">Conclusión de Takyma</span>
+                <span class="lang-en">Takyma Conclusion</span>
+            </h2>
+            <p style="font-size: 1.1rem; max-width: 900px; margin: 0 auto;">
+                <span class="lang-es">
+                    El Villa Padierna es un activo de excelencia, pero el precio de 206MM no es realista. La verdadera oportunidad surge del escenario de <strong>estrés financiero del vendedor</strong> (Primavera 2026), donde una oferta de 100-120MM (aprox. 50%) sería viable por necesidad de liquidez, generando un retorno de inversión (ROI) superior al 14% para Takyma.
+                </span>
+                <span class="lang-en">
+                    Villa Padierna is an asset of excellence, but the 206MM price tag is unrealistic. The real opportunity arises from the <strong>seller's financial distress scenario</strong> (Spring 2026), where an offer of 100-120MM (approx. 50%) would be viable due to liquidity needs, generating a return on investment (ROI) of over 14% for Takyma.
+                </span>
+            </p>
+        </div>
+    </section>
+
+    <!-- FULL TECHNICAL DOSSIER (APPENDIX) -->
+    <section class="dossier-section">
+        <div class="container">
+            <br><br>
+            <h2 class="section-title">
+                <span class="lang-es">Anexo: Dossier Informativo Completo</span>
+                <span class="lang-en">Appendix: Complete Information Dossier</span>
+            </h2>
+            
+            <!-- 1. Group Overview -->
+            <details open>
+                <summary>
+                    <span class="lang-es">1. Sobre el Grupo</span>
+                    <span class="lang-en">1. About the Group</span>
+                </summary>
+                <div class="details-content">
+                    <p class="lang-es">
+                        El Grupo Villa Padierna es un holding formado por empresas líderes en el sector turístico e inmobiliario en la Costa del Sol, avalado con más de 40 años de experiencia en el desarrollo de los complejos residenciales más selectos de Europa.
+                    </p>
+                    <p class="lang-en">
+                        Villa Padierna is a holding group composed of leading companies in the tourism and residential sector on the Costa del Sol, with a track record of more than 40 years of experience in the development of the finest residential complexes in Europe.
+                    </p>
+                </div>
+            </details>
+
+            <!-- 2. Architecture & Buildings -->
+            <details>
+                <summary>
+                    <span class="lang-es">2. Arquitectura y Edificios</span>
+                    <span class="lang-en">2. Architecture & Buildings</span>
+                </summary>
+                <div class="details-content">
+                    <p class="lang-es">
+                        Villa Padierna Palace Hotel es una referencia del 6 estrellas gran lujo a nivel internacional. Su arquitectura está inspirada en los palacios toscanos y fue diseñado por el prestigioso arquitecto inglés Edward Gilbert.
+                    </p>
+                    <p class="lang-en">
+                        Villa Padierna Palace Hotel is a reference of the 6 stars top luxury at international level. Its architecture is inspired by Tuscan palaces and was designed by the prestigious English architect Edward Gilbert.
+                    </p>
+                    <h4 style="margin-top:15px; color:var(--primary-color);">
+                        <span class="lang-es">Edificios Principales:</span>
+                        <span class="lang-en">Main Buildings:</span>
+                    </h4>
+                    <ul>
+                        <li class="lang-es"><strong>Villa Padierna Palace:</strong> 2 plantas sótano, semisótano, planta baja, primera, segunda, tercera y cuarta.</li>
+                        <li class="lang-en"><strong>Villa Padierna Palace:</strong> 2 basement floors, semi-basement, ground floor, first, second, third and fourth floor.</li>
+                        
+                        <li class="lang-es"><strong>Palacio de Linares:</strong> planta sótano, planta baja, planta primera, planta segunda y planta tercera.</li>
+                        <li class="lang-en"><strong>Linares Palace:</strong> basement, ground floor, first floor, second floor and third floor.</li>
+                        
+                        <li class="lang-es"><strong>Las Villas junto al Anfiteatro Romano:</strong> Un espacio único que recuerda la belleza de la Roma Clásica.</li>
+                        <li class="lang-en"><strong>The Villas next to the Roman Amphitheater:</strong> A unique space that recalls the beauty of Classical Rome.</li>
+                        
+                        <li class="lang-es"><strong>Aldea del Conde y Las Torres:</strong> 10 villas con habitaciones dobles y/o individuales con patios y piscinas privadas. 10 Apartamentos en suites.</li>
+                        <li class="lang-en"><strong>Aldea del Conde y Las Torres:</strong> 10 villas with 1 or 2 rooms, with private pools and terraces. 10 Apartments, ensuite and with 2 rooms.</li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- 3. Surfaces Table -->
+            <details>
+                <summary>
+                    <span class="lang-es">3. Resumen de Superficies (m²)</span>
+                    <span class="lang-en">3. Surface Summary (m²)</span>
+                </summary>
+                <div class="details-content">
+                    <table class="dossier-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <span class="lang-es">Edificio</span>
+                                    <span class="lang-en">Building</span>
+                                </th>
+                                <th>
+                                    <span class="lang-es">Nº Hab.</span>
+                                    <span class="lang-en">Rooms</span>
+                                </th>
+                                <th>
+                                    <span class="lang-es">M² Construidos</span>
+                                    <span class="lang-en">M² Built</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Villa Padierna</td>
+                                <td>59</td>
+                                <td>17.555,56</td>
+                            </tr>
+                            <tr>
+                                <td>Palacio de Linares</td>
+                                <td>53</td>
+                                <td>15.530,38</td>
+                            </tr>
+                            <tr>
+                                <td>Las Torres</td>
+                                <td>20</td>
+                                <td>2.684,81</td>
+                            </tr>
+                            <tr>
+                                <td>Aldea del Conde</td>
+                                <td>17</td>
+                                <td>4.335,76</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total</strong></td>
+                                <td><strong>149</strong></td>
+                                <td><strong>40.106,51</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </details>
+
+            <!-- 4. Room Types -->
+            <details>
+                <summary>
+                    <span class="lang-es">4. Tipología de Habitaciones</span>
+                    <span class="lang-en">4. Room Typology</span>
+                </summary>
+                <div class="details-content">
+                    <ul>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Habitaciones Standard:</span>
+                                <span class="lang-en">Standard Rooms:</span>
+                            </strong> 
+                            <span class="lang-es">35 - 42 m2, con baños de travertino de lujo.</span>
+                            <span class="lang-en">35 - 42 m2, with luxury travertine bathrooms.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Suites Junior:</span>
+                                <span class="lang-en">Junior Suites:</span>
+                            </strong> 
+                            <span class="lang-es">43 - 48 m2, con salas diferenciadas.</span>
+                            <span class="lang-en">43 - 48 m2, with differentiated living areas.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Suites 1 Hab.:</span>
+                                <span class="lang-en">1 Bedroom Suites:</span>
+                            </strong> 
+                            <span class="lang-es">60 hasta 80 m2 con salas espaciosas.</span>
+                            <span class="lang-en">60 to 80 m2 with spacious living areas.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Suites 2 Hab.:</span>
+                                <span class="lang-en">2 Bedroom Suites:</span>
+                            </strong> 
+                            <span class="lang-es">200 hasta 280 m2.</span>
+                            <span class="lang-en">200 to 280 m2.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Villas:</span>
+                                <span class="lang-en">Villas:</span>
+                            </strong> 
+                            <span class="lang-es">De 275 hasta 495 m2, con piscina, cocina y azotea privadas.</span>
+                            <span class="lang-en">From 275 to 495 m2, with private pool, kitchen and rooftop.</span>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- 5. Spa -->
+            <details>
+                <summary>
+                    <span class="lang-es">5. Instalaciones del Spa (2.000 m²)</span>
+                    <span class="lang-en">5. Spa Facilities (2,000 m²)</span>
+                </summary>
+                <div class="details-content">
+                    <p class="lang-es">Ganadora de varios premios internacionales.</p>
+                    <p class="lang-en">Winner of several international awards.</p>
+                    <ul>
+                        <li><span class="lang-es">10 salas de tratamiento</span><span class="lang-en">10 treatment rooms</span></li>
+                        <li><span class="lang-es">Hammam de sal marina</span><span class="lang-en">Sea salt hammam</span></li>
+                        <li><span class="lang-es">Saunas griegas y finlandesas</span><span class="lang-en">Greek and Finnish saunas</span></li>
+                        <li><span class="lang-es">Laconio</span><span class="lang-en">Laconio</span></li>
+                        <li><span class="lang-es">Circuito de spa aromático (3 baños de vapor)</span><span class="lang-en">Aromatic spa circuit (3 steam baths)</span></li>
+                        <li><span class="lang-es">Piscina climatizada / inmersión fría / Floatarium</span><span class="lang-en">Climatized pool / cold plunge pool / Floatarium</span></li>
+                        <li><span class="lang-es">Salón de belleza y Consulta Medical Wellness</span><span class="lang-en">Beauty salon & Medical Wellness Consultation</span></li>
+                        <li><span class="lang-es">Gimnasio de última tecnología</span><span class="lang-en">Gym with high tech</span></li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- 6. Events -->
+            <details>
+                <summary>
+                    <span class="lang-es">6. Eventos y Celebraciones</span>
+                    <span class="lang-en">6. Events and Celebrations</span>
+                </summary>
+                <div class="details-content">
+                    <ul>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Beach Club:</span>
+                                <span class="lang-en">Beach Club:</span>
+                            </strong>
+                            <span class="lang-es">Ideal para hasta 1000 invitados. Vistas de la costa africana.</span>
+                            <span class="lang-en">Ideal for up to 1000 guests. Views of the African coastline.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Anfiteatro Romano:</span>
+                                <span class="lang-en">Roman Amphitheater:</span>
+                            </strong>
+                            <span class="lang-es">Capacidad de 1000 personas (300 sentadas en bancos de mármol). Conciertos de flamenco, jazz, ópera, magia y tango.</span>
+                            <span class="lang-en">Capacity of 1000 people (300 seated on marble benches). Flamenco, jazz, opera, magic and tango concerts.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Terraza Linares y Salón Linares:</span>
+                                <span class="lang-en">Linares Terrace and Ballroom:</span>
+                            </strong>
+                            <span class="lang-es">Más de 1.490 m2 cubiertos, elegantes y con luz natural.</span>
+                            <span class="lang-en">Over 1,490 m2 covered, elegant and with natural light.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Pabellón de Cleopatra:</span>
+                                <span class="lang-en">Cleopatra's Pavilion:</span>
+                            </strong>
+                            <span class="lang-es">Amplia terraza de 1.000m2 en medio del Campo de Golf Los Flamingos.</span>
+                            <span class="lang-en">Wide terrace of 1,000m2 in the middle of Los Flamingos Golf Course.</span>
+                        </li>
+                        <li>
+                            <strong>
+                                <span class="lang-es">Salones Toscana:</span>
+                                <span class="lang-en">Toscana Meeting Rooms:</span>
+                            </strong>
+                            <span class="lang-es">Versátiles para juntas de hasta 24 personas o cócteles de hasta 200.</span>
+                            <span class="lang-en">Versatile for board meetings of up to 24 people or cocktails of up to 200.</span>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- 7. Gastronomy -->
+            <details>
+                <summary>
+                    <span class="lang-es">7. Restaurantes y Gastronomía</span>
+                    <span class="lang-en">7. Restaurants and Gastronomy</span>
+                </summary>
+                <div class="details-content">
+                    <ul>
+                        <li>
+                            <strong>La Loggia:</strong> 
+                            <span class="lang-es">Comida italiana en un paraíso mediterráneo.</span>
+                            <span class="lang-en">Italian food in a Mediterranean paradise.</span>
+                        </li>
+                        <li>
+                            <strong>99 Sushi Bar & Restaurant:</strong> 
+                            <span class="lang-es">Vanguardia japonesa en un enclave junto al lago.</span>
+                            <span class="lang-en">Japanese avant-garde in a lakeside enclave.</span>
+                        </li>
+                        <li>
+                            <strong>La Pérgola:</strong> 
+                            <span class="lang-es">Bocados ligeros de la zona.</span>
+                            <span class="lang-en">Light local bites.</span>
+                        </li>
+                        <li>
+                            <strong>Beach Club (Chef Paco Roncero):</strong> 
+                            <span class="lang-es">Cocina mediterránea desenfadada junto al mar.</span>
+                            <span class="lang-en">Lighthearted Mediterranean cuisine by the sea.</span>
+                        </li>
+                        <li>
+                            <strong>Eddy´s Bar (Mixólogo Diego Cabrera):</strong> 
+                            <span class="lang-es">El delicado arte de la coctelería.</span>
+                            <span class="lang-en">The delicate art of cocktails.</span>
+                        </li>
+                        <li>
+                            <strong>Hole 55:</strong> 
+                            <span class="lang-es">Cocina tradicional y saludable con vistas a los greens.</span>
+                            <span class="lang-en">Traditional and healthy cuisine with views of the greens.</span>
+                        </li>
+                        <li>
+                            <strong>Racquet Club & La Veranda:</strong> 
+                            <span class="lang-es">Gastronomía variada y fusión mediterránea.</span>
+                            <span class="lang-en">Varied gastronomy and Mediterranean fusion.</span>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+            <!-- 8. Golf & Racquet -->
+            <details>
+                <summary>
+                    <span class="lang-es">8. Golf y Racquet Club</span>
+                    <span class="lang-en">8. Golf and Racquet Club</span>
+                </summary>
+                <div class="details-content">
+                    <h4>
+                        <span class="lang-es">Campos de Golf:</span>
+                        <span class="lang-en">Golf Courses:</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <strong>Flamingos Golf:</strong> 
+                            <span class="lang-es">18 hoyos. Par 71. Diseñado por Antonio García Garrido.</span>
+                            <span class="lang-en">18 holes. Par 71. Designed by Antonio García Garrido.</span>
+                        </li>
+                        <li>
+                            <strong>Alferini Golf:</strong> 
+                            <span class="lang-es">18 hoyos. Par 73. Diseñado por Cristobal Guerrero.</span>
+                            <span class="lang-en">18 holes. Par 73. Designed by Cristobal Guerrero.</span>
+                        </li>
+                        <li>
+                            <strong>Tramores Golf:</strong> 
+                            <span class="lang-es">18 hoyos. Par 65. Entorno protegido entre valles.</span>
+                            <span class="lang-en">18 holes. Par 65. Protected setting between valleys.</span>
+                        </li>
+                    </ul>
+                    <br>
+                    <h4>
+                        <span class="lang-es">Racquet Club:</span>
+                        <span class="lang-en">Racquet Club:</span>
+                    </h4>
+                    <ul>
+                        <li>
+                            <span class="lang-es">Más de 22,000 metros de instalaciones.</span>
+                            <span class="lang-en">More than 22,000 meters of facilities.</span>
+                        </li>
+                        <li>
+                            <span class="lang-es">11 pistas de pádel (5 con paredes de vidrio).</span>
+                            <span class="lang-en">11 paddle courts (5 with glass walls).</span>
+                        </li>
+                        <li>
+                            <span class="lang-es">2 pistas de tenis.</span>
+                            <span class="lang-en">2 tennis courts.</span>
+                        </li>
+                        <li>
+                            <span class="lang-es">Gimnasio, Náutica, Kids Club.</span>
+                            <span class="lang-en">Gym, Nautical, Kids Club.</span>
+                        </li>
+                    </ul>
+                </div>
+            </details>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">TAKYMA INVESTMENT PIONEER</div>
+            <p class="copyright">
+                <span class="lang-es">&copy; 2026 Takyma Investment Pioneer - Departamento de Inversión. Todos los derechos reservados.</span>
+                <span class="lang-en">&copy; 2026 Takyma Investment Pioneer - Investment Department. All Rights Reserved.</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleLanguage() {
+            const body = document.body;
+            const currentLang = body.getAttribute('data-lang');
+
+            if (currentLang === 'es') {
+                body.setAttribute('data-lang', 'en');
+            } else {
+                body.setAttribute('data-lang', 'es');
+            }
+        }
+    </script>
+</body>
+</html>
